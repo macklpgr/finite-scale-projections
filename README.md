@@ -6,7 +6,7 @@ Take a finite set of pairs of rational numbers on which each of x, y and x + y t
 
 So on a logarithmic scale the largest fraction of N² goes down in steps: 0.75, 0.5865, 0.46875 and so on. The paper derives the exact limit of the scaled sum–difference exponent for sets of size up to H^L, the first drop just above H, and explicit finite sets close to Shin's Gaussian example.
 
-- The paper: [PDF](paper/main.pdf), [source](paper/main.tex)
+- The paper: [PDF](paper/main.pdf), [source](paper/main.tex), [Hexagon 2612.10282](https://hexagonmath.org/2612.10282), [interactive page](https://onlytheorems.com/paper/finite-scale-projections)
 - Programs: [table.cpp](check/table.cpp) for the table of small values, [constants.py](check/constants.py) for λ_m and the limits
 
 The question comes from Terence Tao ([arXiv:2511.15135](https://arxiv.org/abs/2511.15135)), and the Gaussian example from Tristan Shin ([arXiv:2612.36044](https://arxiv.org/abs/2612.36044)). The upper bounds use theorems of Xuancheng Shao and of Shao and Max Wenqiang Xu. The companion paper [The leading constant for three rational projections](https://github.com/macklpgr/three-rational-projections) treats sets of any size.
