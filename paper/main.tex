@@ -1,0 +1,605 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor,booktabs,tikz}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\definecolor{mist}{HTML}{9A9A9A}
+\hypersetup{pdftitle={Three projections at finite scales},
+pdfauthor={Mack Grenfell},
+pdfsubject={Sum-difference exponents, lattice balls and additive triples},
+linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Three projections at finite scales}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}
+{1.35ex plus .2ex}{\normalfont\large\bfseries\color{coal}}}
+\makeatother
+\newtheoremstyle{paper}{7pt}{7pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SD}{\operatorname{SD}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sd}{\mathbin{\triangle}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.08em:\kern.04em#1}}
+\newcommand{\step}[1]{\smallskip\noindent\textbf{#1.}\ }
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\linespread{1.035}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Three projections\\at finite scales\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 28 December 2026}\par}
+\endgroup\vspace{11pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+Suppose that $x$, $y$ and $x+y$ each take at most $N$ values on a finite set of rational pairs. How many values can $bx+ay$ take there, if $a,b$ are coprime integers and $H=\max(|a|,|b|,|a-b|)$? For $N\le H$ the maximum is exactly $\lceil3N^2/4\rceil$. We show that for fixed $m$ and $H^{m-1}\ll N\ll H^m$ it is asymptotic to $\lambda_mN^2$, where $\lambda_m$ is the probability that the sum of two independent uniform points of the unit ball in dimension $m$ lies in the ball. This gives the exact limit of the scaled sum--difference exponent restricted to inputs with $N\le H^L$, for every fixed $L$. It is always larger than the unrestricted limit $\frac12\log\frac43$, by about $\log L/(2L)$ for large $L$. Just above $H$ the maximum drops below $\lceil3N^2/4\rceil$ by $p(N-H)+O((N-H)^2)$, where $p=\min(|a|,|b|,|a-b|)$. For a fixed pair $(a,b)$ and $N\to\infty$ we construct finite sets at Shin's Gaussian exponent with an explicit logarithmic loss. For differences this loss is smaller than in Zong's construction. The upper bounds use inverse theorems of Shao and of Shao and Xu.\par\endgroup
+
+\section{Introduction}
+
+Let $a,b$ be coprime integers with $b>0$ and $a\notin\{0,b\}$, and put
+\[
+ H=\max\{|a|,b,|a-b|\}\ge2 .
+\]
+For an integer $N\ge1$ let $F(N)=F_{a,b}(N)$ be the largest number of values that $bx+ay$ takes on a finite set $E\subset\Q^2$ on which each of $x$, $y$, $x+y$ takes at most $N$ values. The values of $x$ and $y$ determine the point, so $F(N)\le N^2$. The function $F$ is behind the sum--difference exponents of Katz and Tao \cite{KT} and Tao \cite{Tao}: in Tao's notation
+\begin{equation}\label{sd}
+ \SD(\{0,1,\infty\};a/b)=\sup_{N\ge2}\frac{\log F_{a,b}(N)}{\log N} .
+\end{equation}
+Tao proved that $2-\SD(\{0,1,\infty\};a/b)$ has order $1/\log H$. Here we ask what happens at a given size $N$.
+
+\subsection*{The size of $F$ between powers of $H$}
+
+Let $B_m$ be the closed unit ball in $\R^m$, let $v_m$ be its volume, and put
+\[
+ \lambda_m=\Pr(\|U+V\|\le1),\qquad U,V\text{ independent and uniform on } B_m .
+\]
+Thus $\lambda_1=\frac34$, $\lambda_2=1-\frac{3\sqrt3}{4\pi}=0.5865\ldots$ and $\lambda_3=\frac{15}{32}$. Let $\Delta_m$ be the supremum of the densities of lattice packings of equal balls in $\R^m$.
+
+\begin{thm}\label{profile}
+Fix an integer $m\ge1$. Along any sequence of pairs $(a,b)$ and integers $N$ with $H\to\infty$ and $N/H^{m-1}\to\infty$,
+\[
+ \limsup\frac{F_{a,b}(N)}{N^2}\le\lambda_m .
+\]
+If moreover $\limsup N/H^m\le\Delta_m$, then $F_{a,b}(N)/N^2\to\lambda_m$. In particular this holds when $H^{m-1}=o(N)$ and $N=o(H^m)$.
+\end{thm}
+
+So on a logarithmic scale the maximal fraction of $N^2$ is a step function (Figure~\ref{steps}, left). For the exponent this has the following consequence. Let $c=\frac12\log\frac43=0.1438\ldots$, and for real $L>0$ put
+\[
+ S_L(a,b)=\max_{2\le N\le H^L}\frac{\log F_{a,b}(N)}{\log N}\quad(H^L\ge2),\qquad
+ G(L)=\min_{1\le m\le\lceil L\rceil}\frac{-\log\lambda_m}{\min(m,L)} .
+\]
+
+\begin{thm}\label{restricted}
+For every fixed $L>0$ we have $(2-S_L(a,b))\log H\to G(L)$ as $H\to\infty$, uniformly in the pairs $(a,b)$. Moreover $G(L)>c$ for every $L$, and
+\[
+ G(L)=c+\Big(\frac12+o(1)\Big)\frac{\log L}{L}\qquad(L\to\infty).
+\]
+\end{thm}
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]
+\begin{scope}[x=1.17cm,y=4cm]
+\draw[slate,line width=.4pt] (0,1.03)--(0,0)--(5.15,0);
+\foreach \s in {0,1,2,3,4,5}{\draw[slate,line width=.4pt] (\s,0)--(\s,-.017) node[below] {$\s$};}
+\foreach \y/\t in {.25/{.25},.5/{.5},.75/{.75},1/1}{\draw[slate,line width=.4pt] (0,\y)--(-.06,\y) node[left] {$\t$};}
+\draw[mist,line width=.6pt,dash pattern=on 2.2pt off 1.8pt] plot[domain=0:5,samples=60] (\x,{exp(-.143841*\x)});
+\foreach \a/\b/\h/\t in {0/1/.75/.750,1/2/.5865/.587,2/3/.46875/.469,3/4/.37976/.380,4/5/.31055/.311}{
+ \draw[coal,line width=1.5pt] (\a+.03,\h)--(\b-.03,\h);
+ \node[below,inner sep=3pt] at (\a+.5,\h) {$\t$};}
+\node[slate,above right,inner sep=1.5pt] at (2.55,.695) {$(3/4)^{s/2}$};
+\node[below] at (2.5,-.115) {$s=\log N/\log H$};
+\end{scope}
+\begin{scope}[xshift=7.9cm,x=1.0cm,y=10cm]
+\draw[slate,line width=.4pt] (0,.412)--(0,0)--(6.15,0);
+\foreach \s in {0,1,2,3,4,5,6}{\draw[slate,line width=.4pt] (\s,0)--(\s,-.0068) node[below] {$\s$};}
+\foreach \y/\t in {.1/{.1},.2/{.2},.3/{.3},.4/{.4}}{\draw[slate,line width=.4pt] (0,\y)--(-.07,\y) node[left] {$\t$};}
+\draw[mist,line width=.6pt,dash pattern=on 2.2pt off 1.8pt] (0,.143841)--(6.1,.143841);
+\node[slate,below left,inner sep=3pt] at (6.1,.143841) {$c=\frac12\log\frac43$};
+\draw[coal,line width=1.5pt]
+ plot[domain=.7100:1,samples=20] (\x,{.287682/\x})
+ --(1.8547,.287682) plot[domain=1.8547:2,samples=6] (\x,{.533577/\x})
+ --(2.8400,.266789) plot[domain=2.8400:3,samples=6] (\x,{.757686/\x})
+ --(3.8336,.252562) plot[domain=3.8336:4,samples=6] (\x,{.968230/\x})
+ --(4.8311,.242057) plot[domain=4.8311:5,samples=6] (\x,{1.169420/\x})
+ --(5.8308,.233884) plot[domain=5.8308:6,samples=6] (\x,{1.363730/\x})--(6.1,.227288);
+\node[above right,inner sep=2.5pt] at (2.0,.27) {$G(L)$};
+\node[below] at (3.05,-.046) {$L$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the limit of $F(N)/N^2$ for $N=H^{s+o(1)}$ and $s>0$ not an integer, by Theorem~\ref{profile}. The dashed curve is $(3/4)^{s/2}=e^{-cs}$. Right: the limit of $(2-S_L)\log H$ in Theorem~\ref{restricted}, and the unrestricted limit $c$.}
+\label{steps}
+\end{figure}
+
+Shin \cite[Theorem~1.1]{Shin} proved that
+\begin{equation}\label{shin}
+ 2-\SD(\{0,1,\infty\};a/b)\le\frac{\log(4/3)}{\log(a^2-ab+b^2)+\log(4/3)} ,
+\end{equation}
+so the limsup of the scaled deficit $(2-\SD)\log H$ is at most $c$. The companion paper \cite{G} proves the matching lower bound: $(2-\SD(\{0,1,\infty\};a/b))\log H\to c$. This is the asymptotic formula that Tao tentatively conjectured \cite[after Theorem~1.4]{Tao}, with the constant as corrected and evaluated by Shin \cite[Appendix~A]{Shin}. No result below depends on \cite{G}. Theorem~\ref{restricted} shows how this limit is approached. No polynomial range $N\le H^L$ suffices to see the constant $c$. If $H\to\infty$ and sets with $\max(|x(E)|,|y(E)|,|(x+y)(E)|)=N\ge2$ satisfy
+\[
+ \Big(2-\frac{\log|(bx+ay)(E)|}{\log N}\Big)\log H\le c+o(1),
+\]
+then $\log N/\log H\to\infty$ by Theorem~\ref{restricted}, and hence $|(bx+ay)(E)|/N^2\to0$ by Theorem~\ref{profile}.
+
+\subsection*{The first step}
+
+The value $\lambda_1=\frac34$ is attained exactly up to $N=H$, and the loss just after this point can be described precisely. Put
+\[
+ p=\min\{|a|,b,|a-b|\},\qquad d=(N-H)_+,\qquad D(N)=\lceil3N^2/4\rceil-F_{a,b}(N).
+\]
+
+\begin{thm}\label{edge}
+We have $D(N)\ge0$ for all $N$, with equality if and only if $N\le H$. For $N>H$,
+\[
+ D(N)\le d(p+d),\qquad D(N)\gg d(p+d),\qquad D(N)=pd+O(d^2),
+\]
+with absolute implied constants.
+\end{thm}
+
+In particular, for $N\to\infty$ we have $F(N)/N^2\to\frac34$ if and only if $(N-H)_+=o(N)$. The loss of first order depends on the smaller number $p$, although the limits in Theorem~\ref{profile} do not. For example, for $N=H+1$ the loss is between two absolute multiples of $p$, where $p$ can be any integer from $1$ to $H/2$ that is coprime to $H$. Table~\ref{small} in Section~\ref{transition} gives some exact values.
+
+\subsection*{A fixed pair and large $N$}
+
+Now let $a,b$ be fixed, or let them vary in any way, and let $N$ be much larger than any fixed power of $H$. Put
+\begin{equation}\label{Gam}
+ A=a^2-ab+b^2,\qquad \Gamma=2\sqrt{A/3},\qquad \theta=\frac{\log(4/3)}{\log(4A/3)}=\frac c{\log\Gamma},
+\end{equation}
+so that \eqref{shin} says $\SD(\{0,1,\infty\};a/b)\ge2-\theta$. We have $H\le\Gamma<2H/\sqrt3$ and $\Gamma\ge2$.
+
+\begin{thm}\label{finite}
+Implied constants and the rate of convergence below are independent of $a,b$.
+\begin{enumerate}\setlength{\itemsep}{1pt}\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item If $m$ is large enough and $2^{m-1}\le N\le\Gamma^m\sqrt m$, then $F_{a,b}(N)\gg\lambda_mN^2$.
+\item If $m\to\infty$, $N\ge2^{m-1}$ and $N/(\Gamma^m\sqrt m)\to0$, then $F_{a,b}(N)\ge(1-o(1))\lambda_mN^2$.
+\item For all $N\ge1$,
+\[
+ F_{a,b}(N)\gg\frac{N^{2-\theta}}{(1+\log N/\log\Gamma)^{(1-\theta)/2}} .
+\]
+\end{enumerate}
+\end{thm}
+
+The most studied case is $a/b=-1$, the difference $x-y$. Here $\Gamma=2$ and $2-\theta=\log_2(2\sqrt3)=1.79248\ldots$, and part~(iii) with $N=2^n$ gives sets of pairs with
+\[
+ n\log_2(2\sqrt3)-\tfrac12\log_2(\sqrt3)\,\log_2n-O(1)
+\]
+bits of information in $x-y$, while $x$, $y$ and $x+y$ each take at most $2^n$ values. The coefficient of $\log_2n$ is $0.3962\ldots$. In Zong's construction \cite[Theorem~1 and (7)]{Zong} it is $\frac12$: the inequality proved there amounts to $F_{-1,1}(2^n)\ge\frac4{27}\lambda_n4^n$ for $n\ge2$. We use Zong's random linear hash of a lattice ball, but we count the collisions of the output itself. Zong's sets have an additional property, a separation modulo two that is needed for the repeated GHZ game, and our sets need not have it.
+
+\subsection*{Methods and earlier work}
+
+The upper bound in Theorem~\ref{profile} rests on an inverse theorem of Shao \cite[Theorem~2.1]{Shao}: if three sets have noticeably more additive triples than Euclidean balls of the same measure in $\R^m$, then many of their elements lie in a progression of rank less than $m$. We add that triples with distinct outputs cannot concentrate on such a progression (Lemma~\ref{concentration}). Shao applied the theorem in a similar way to carries \cite[Corollary~2.4]{Shao}, where the constants $\lambda_m$ also appear. They are also the clustering coefficients of random geometric graphs, computed by Dall and Christensen \cite[(10)--(13)]{DC}. The lower bound in Theorem~\ref{profile} uses lattice points in balls, as in \cite{Shao}. The proof of Theorem~\ref{edge} uses a robust version of Freiman's $3k-4$ theorem by Shao and Xu \cite[Theorem~1.1]{SX}. For more than three input projections see \cite{Tao,Li}.
+
+\subsection*{Conventions}
+Logarithms are natural unless a base is given. We write $z=-x-y$ and call the values of $x$, $y$ and $z$ the three \emph{colours}. For upper bounds we keep one point of $E$ for each value of the output $bx+ay$, so that the output is injective on $E$ and $|E|$ is the number of its values. We call the points of $E$, viewed as zero-sum triples $(x,y,z)$, the \emph{marked} triples. Two entries of a triple determine the third. Clearing denominators, we may assume $E\subset\Z^2$. Adding a multiple of $x+y+z=0$ to the output shows that for every ordering $(u,v,w)$ of the colours
+\begin{equation}\label{forms}
+ bx+ay=\alpha u+\beta v,\qquad |\alpha|,|\beta|\le H,
+\end{equation}
+since $\alpha$ and $\beta$ are differences of two of the numbers $b,a,0$.
+
+For constructions we may use points $(x,y)\in\Z^m\times\Z^m$. For a large integer $Q$ the homomorphism $\Z^m\to\Z$, $(n_1,\dots,n_m)\mapsto\sum_in_iQ^{i-1}$, is injective on any given finite set of outputs, and it does not increase the number of values of a colour.
+
+\section{The upper bound}
+
+The case $m=1$ needs only the following elementary bound. For one set in place of three it is in Diaconis, Shao and Soundararajan \cite[Proposition~2.1]{DSS}. We state it in a form that will be used again in Section~\ref{transition}. For integers $0\le l\le N$ put
+\[
+ \mu(N,l)=\min_{0\le t\le N}\big(t(N-l)+(N-t)^2\big)\qquad(t\in\Z).
+\]
+The real minimum is at $t=(N+l)/2$, and the nearest integers cost at most $\frac14$, so
+\begin{equation}\label{mu}
+ \mu(N,l)\le\tfrac34N^2-\tfrac12lN-\tfrac14l^2+\tfrac14,\qquad \mu(N,0)=\lceil3N^2/4\rceil .
+\end{equation}
+
+\begin{lem}\label{chain}
+Let $y_0<\dots<y_{N-1}$ and $z_0<\dots<z_{N-1}$ be real numbers, let $W$ be a set of at most $N-l$ real numbers, and let $E$ be a set of index pairs $(i,j)$ with $y_i+z_j\in W$. For integers $0\le r\le t\le N$ and $n=N-t$, at most $t(N-l)$ pairs of $E$ lie outside the square
+\[
+ \{r,\dots,r+n-1\}\times\{t-r,\dots,t-r+n-1\}.
+\]
+Hence $|E|\le\mu(N,l)$. In particular $F_{a,b}(N)\le\lceil3N^2/4\rceil$.
+\end{lem}
+\begin{proof}
+Remove from a square array of cells either the first row and the last column, or the first column and the last row. In both cases the removed cells form a path along which $y_i+z_j$ strictly increases, so they contain at most $N-l$ pairs of $E$. After $r$ steps of the first kind and $t-r$ of the second kind the square in the lemma remains. It has $n^2$ cells. For the last statement pad the lists of values of $x$ and $y$ to length $N$.
+\end{proof}
+
+A proper progression of rank $k$ in $\Z$ is a set
+\[
+ R=\Big\{t_0+\sum_{i=1}^kn_it_i:\ n_i\in\Z,\ 0\le n_i<M_i\Big\}
+\]
+with $|R|=\prod_iM_i$. Its rank may be zero.
+
+\begin{lem}\label{concentration}
+Suppose that the marked triples have distinct outputs and that each colour takes at most $N$ values. Let $R$ be a proper progression of rank $k$ and let $u$ be a colour. The number $T$ of marked triples with $u\in R$ satisfies
+\[
+ T^2\le(2H)^kN^2|R|.
+\]
+\end{lem}
+\begin{proof}
+Let $(u,v,w)$ be the colours and write the output as $\alpha u+\beta v$ as in \eqref{forms}. Let $T_v$ be the number of these triples with a given value $v$. Then $\sum_vT_v^2$ counts ordered pairs of them, $(u_0,v,w_0)$ and $(u_1,v,w_1)$, with the same $v$. Fix $w_0$. Since $v=-w_0-u_0$, the output of the second triple is
+\[
+ \alpha u_1+\beta v=-\beta w_0+\alpha u_1-\beta u_0\in-\beta w_0+\alpha R-\beta R .
+\]
+This set has at most $(2H)^k|R|$ elements, because for $0\le n,n'<M_i$ the integer $\alpha n-\beta n'$ takes at most $(|\alpha|+|\beta|)(M_i-1)+1\le2HM_i$ values. The output of the second triple determines that triple. Its entry $v$ and the given $w_0$ determine the first one. Hence $\sum_vT_v^2\le N(2H)^k|R|$, and the claim follows by the Cauchy--Schwarz inequality.
+\end{proof}
+
+\begin{prop}\label{upper}
+For every $m\ge1$ and $0<\eps<1$ there is a constant $C(m,\eps)$ such that
+\[
+ N>C(m,\eps)H^{m-1}\quad\Longrightarrow\quad F_{a,b}(N)\le(\lambda_m+\eps)N^2 .
+\]
+\end{prop}
+\begin{proof}
+For $m=1$ this is Lemma~\ref{chain}. Let $m\ge2$ and suppose that there are more than $(\lambda_m+\eps)N^2$ marked triples with distinct outputs. As long as some value of some colour occurs in fewer than $\eps N/12$ of the remaining triples, delete all triples that contain it. There are at most $3N$ such steps, so more than $(\lambda_m+\frac34\eps)N^2$ triples remain.
+
+Let $A_1,A_2,A_3$ be the sets of remaining values of the three colours and $X$ their union. Then $|X|\le3N$, and $|X|\ge\frac12\eps N$ because two entries determine a triple. Let $D_i$ be the closed ball in $\R^m$ with centre $0$ and volume $|A_i|$. All three lie in the ball with centre $0$ and volume $N$, so
+\[
+ \iint 1_{D_1}(u)1_{D_2}(v)1_{D_3}(-u-v)\,du\,dv\le\lambda_mN^2 .
+\]
+The number of all zero-sum triples in $A_1\times A_2\times A_3$ exceeds this integral by more than $\frac34\eps N^2\ge\frac1{12}\eps|X|^2$. By Shao's theorem \cite[Theorem~2.1]{Shao}, applied with $k=3$ and $d=m-1$ in the notation there, there is a proper progression $R$ of rank at most $m-1$ with
+\[
+ |R|\le C_1N,\qquad |R\cap X|\ge c_1N,
+\]
+where $C_1,c_1>0$ depend only on $m$ and $\eps$. Some colour has at least $c_1N/3$ of its remaining values in $R$, and each of them occurs in at least $\eps N/12$ remaining triples. By Lemma~\ref{concentration}
+\[
+ \Big(\frac{c_1\eps N^2}{36}\Big)^2\le(2H)^{m-1}C_1N^3 .
+\]
+So $N/H^{m-1}$ is bounded in terms of $m$ and $\eps$.
+\end{proof}
+
+\section{Lattice balls}\label{balls}
+
+\begin{proof}[Proof of Theorem~\ref{profile}]
+Proposition~\ref{upper} gives the upper bound. For the lower bound let $\Lambda\subset\R^m$ be a lattice of full rank and covolume $V$, and let $\ell$ be the length of its shortest nonzero vectors. The balls of radius $\ell/2$ around its points form a packing of density $\delta=v_m(\ell/2)^m/V$. Fix $0<\eta<1$ and set
+\[
+ R=(1-\eta)\min\big\{(NV/v_m)^{1/m},\,H\ell/2\big\},\qquad \mathcal A=\Lambda\cap RB_m .
+\]
+Here $N\to\infty$ and $H\to\infty$, so $R\to\infty$. Comparing sums with integrals we get
+\[
+ |\mathcal A|\sim v_mR^m/V,\qquad |\{(u,v)\in\mathcal A^2:u+v\in\mathcal A\}|\sim\lambda_m(v_mR^m/V)^2,
+\]
+since $B_m$ and $\{(u,v)\in B_m^2:u+v\in B_m\}$ are bounded sets whose boundaries have measure zero. In particular $|\mathcal A|\le N$ if $H$ and $N$ are large.
+
+Take $E=\{(u,v)\in\mathcal A^2:u+v\in\mathcal A\}$. The outputs $bu+av$ are distinct on $E$. Indeed, let $bu+av=bu'+av'$. Since $a$ and $b$ are coprime, there is $w\in\Lambda$ with
+\[
+ u-u'=aw,\qquad v-v'=-bw,\qquad (u+v)-(u'+v')=(a-b)w .
+\]
+These three vectors have length at most $2R$, so $H\|w\|\le2R<H\ell$ and $w=0$. Therefore
+\[
+ \frac{F_{a,b}(N)}{N^2}\ge(\lambda_m+o(1))\Big(\frac{v_mR^m}{NV}\Big)^2
+ =(\lambda_m+o(1))(1-\eta)^{2m}\min\Big\{1,\frac{\delta H^m}N\Big\}^2 .
+\]
+If $\limsup N/H^m\le\Delta_m$, then the lower limit of the right-hand side is at least $\lambda_m(1-\eta)^{2m}(\delta/\Delta_m)^2$. We can choose $\Lambda$ with $\delta$ as close to $\Delta_m$ as we like, and then let $\eta\to0$.
+\end{proof}
+
+At the end of a step the same argument leaves a gap. If $m$ is fixed and $N/H^m\to\tau\in(0,\infty)$, then the constructions in dimensions $m$ and $m+1$ and Proposition~\ref{upper} give
+\[
+ \max\big\{\lambda_{m+1},\,\lambda_m\min(1,\Delta_m/\tau)^2\big\}
+ \le\liminf\frac{F_{a,b}(N)}{N^2}\le\limsup\frac{F_{a,b}(N)}{N^2}\le\lambda_m .
+\]
+For $m=1$, where $\Delta_1=1$, Theorem~\ref{edge} shows that the upper limit is smaller than $\lambda_1$ as soon as $\tau>1$.
+
+\section{The constants and the restricted exponent}
+
+\begin{lem}\label{lambda}
+For $m\ge1$
+\begin{equation}\label{lamint}
+ \lambda_m=\frac32\,\frac{\int_{1/2}^1(1-t^2)^{(m-1)/2}\,dt}{\int_0^1(1-t^2)^{(m-1)/2}\,dt}\le e^{-(m+1)c} .
+\end{equation}
+The sequence $\lambda_m$ is strictly decreasing, and $\lambda_m\sim3e^{-(m+1)c}\big/\sqrt{\pi(m+1)/2}$ as $m\to\infty$.
+\end{lem}
+\begin{proof}
+For $q_1,q_2,q_3>0$ let $J(q_1,q_2,q_3)$ be the measure of the set of pairs $u\in q_1B_m$, $v\in q_2B_m$ with $-u-v\in q_3B_m$. This function is symmetric, since linear substitutions of determinant $\pm1$ permute $u,v,-u-v$, and it is homogeneous of degree $2m$. In polar coordinates, $\partial J/\partial q_1$ at $(1,1,1)$ is $mv_m\,|B_m\cap(e_1+B_m)|$, where $e_1$ is a unit vector, and the partial derivatives are continuous. Euler's identity gives
+\[
+ 2m\,\lambda_mv_m^2=3m\,v_m\,|B_m\cap(e_1+B_m)| .
+\]
+The intersection consists of two congruent caps, and slicing these and $B_m$ gives the formula in \eqref{lamint}.
+
+Put $w=(m+1)/2$ and $q=\frac34$. With the substitutions $1-t^2=qu$ above and $1-t^2=u$ below,
+\[
+ \lambda_m=\frac32\,q^w\,
+ \frac{\int_0^1u^{w-1}(1-qu)^{-1/2}\,du}{\int_0^1u^{w-1}(1-u)^{-1/2}\,du}.
+\]
+The quotient of integrals is the mean of the decreasing function $\sqrt{(1-u)/(1-qu)}$ with respect to the probability measure on $[0,1]$ with density proportional to $u^{w-1}(1-u)^{-1/2}$. If $w$ grows, the density is multiplied by an increasing function and renormalised, so this mean decreases. For $w=1$ it is $\frac43/2=\frac23$. This proves the bound and the monotonicity. As $w\to\infty$, the numerator is asymptotic to $(1-q)^{-1/2}/w=2/w$, and the denominator is the Beta function $\mathrm B(w,\frac12)\sim\sqrt{\pi/w}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{restricted}]
+Take any sequence with $H\to\infty$, and let $N$ attain the maximum in $S_L(a,b)$. It is enough to consider a subsequence on which $\log N/\log H$ converges to some $s\in[0,L]$. The scaled deficit is
+\[
+ \Big(2-\frac{\log F(N)}{\log N}\Big)\log H=\log\frac{N^2}{F(N)}\Big/\frac{\log N}{\log H} .
+\]
+If $s=0$ it tends to infinity, since $F(N)\le\lceil3N^2/4\rceil<N^2$ for $N\ge2$, and so $\log(N^2/F(N))$ is bounded below by a positive constant. If $s>0$, let $m=\lceil s\rceil$. Then $m\le\lceil L\rceil$, $s\le\min(m,L)$ and $N/H^{m-1}\to\infty$. By Theorem~\ref{profile} the lower limit of the scaled deficit is at least $-\log\lambda_m/s\ge G(L)$.
+
+Conversely, let $1\le m\le\lceil L\rceil$ and $N=\lfloor H^{\min(m,L)}/\log H\rfloor$. Since $m-1<L$, Theorem~\ref{profile} applies and gives $F(N)/N^2\to\lambda_m$. So the scaled deficit at this $N$ tends to $-\log\lambda_m/\min(m,L)$. This proves the limit.
+
+By Lemma~\ref{lambda}, $-\log\lambda_m\ge(m+1)c$ and $-\log\lambda_m=(m+1)c+\frac12\log m+O(1)$. Hence $-\log\lambda_m/\min(m,L)\ge-\log\lambda_m/m>c$, and
+\[
+ \frac{-\log\lambda_m}m=c+\frac{\log m+O(1)}{2m} .
+\]
+Taking $m=\lfloor L\rfloor$ we get the upper bound for $G(L)$ as $L\to\infty$. For the lower bound let $1\le m\le\lceil L\rceil$. If $m$ is bounded, then $-\log\lambda_m/m-c$ is bounded below by a positive constant. If $m\to\infty$, then it is $(\frac12+o(1))\log m/m\ge(\frac12+o(1))\log L/L$, because $\log x/x$ decreases for $x\ge e$.
+\end{proof}
+
+\section{The first step}\label{transition}
+
+In this section we prove Theorem~\ref{edge}. Of the three numbers $|a|,b,|a-b|$ the largest is the sum of the other two. They are the differences of the numbers $b,a,0$, the coefficients of $x,y,z$ in the output. Subtract the smallest coefficient from all three, change the sign of the output first if necessary, and rename the colours. Then the output has the form
+\[
+ px+Hy,\qquad x+y+z=0,\qquad 1\le p\le H/2,\qquad\gcd(p,H)=1 .
+\]
+
+\step{Intervals}
+Let $x$ and $y$ run over intervals of $N$ consecutive integers, and allow the $N$ most frequent values of $x+y$, chosen as an interval. The frequencies are $N,N-1,N-1,N-2,N-2,\dots$, so there are exactly $\lceil3N^2/4\rceil$ pairs. If two of them have the same output, their differences in $x$, $y$ and $x+y$ are $kH$, $-kp$ and $k(H-p)$ for some $k\in\Z$. For $N\le H$ this forces $k=0$. With Lemma~\ref{chain} we get $D(N)=0$ for $N\le H$.
+
+Let $N>H$. The pairs are the integer points of a convex region, so the pairs with a given output are consecutive points on a line with step $(H,-p)$. The number of repeated values is therefore the number of pairs $(x,y)$ for which $(x+H,y-p)$ is also allowed. There are at most $N-H=d$ choices for such an $x$ and at most $N-(H-p)=d+p$ choices for $x+y$. This proves $D(N)\le d(p+d)$.
+
+\step{Strict inequality for $N>H$}
+Suppose that $D(N)=0$ and $N>H$, so $N\ge3$. Sort the lists of values of $x$ and $y$, padded to length $N$. In Lemma~\ref{chain} take $l=0$ and $t=\lfloor(N-1)/2\rfloor$. Then $tN+n^2-\lceil3N^2/4\rceil$ is $0$ for odd $N$ and $1$ for even $N$, so each of the squares in the lemma has at most this number of unmarked cells. Hence all sums $x_i+y_j$ over the square take at most $N$ values for odd $N$ and at most $N+1$ values for even $N$, which is $2n-1$ in both cases. Every increasing lattice path from the first to the last cell has $2n-1$ different sums, so each path lists all the sums in order. Comparing two paths that differ in one cell gives $x_{i+1}+y_j=x_i+y_{j+1}$. So in each square the two sublists are arithmetic progressions with the same difference. For $N\ge4$ the sublists of consecutive squares, with parameters $r$ and $r+1$, have $n-1\ge2$ common entries, so the complete lists are progressions with one common difference. For $N=3$ and $n=2$ both squares have the same set of sums, the three allowed ones, and we reach the same conclusion.
+
+After an affine change of variables both lists are $0,1,\dots,N-1$. As $D(N)=0$, the $N$ allowed sums are $N$ most frequent ones and all pairs with these sums are marked. The sums form an interval $\{\ell,\dots,\ell+N-1\}$, where $\ell$ is an integer nearest to $(N-1)/2$. Since $H\le N-1$, we have $p\le\lfloor H/2\rfloor\le\ell$. So $(0,\ell)$ and $(H,\ell-p)$ are both marked, with sums $\ell$ and $\ell+H-p$. They have the same output, a contradiction. Hence $D(N)\ge1$ for $N>H$.
+
+\step{Structure of nearly extremal systems}
+We use the theorem of Shao and Xu \cite[Theorem~1.1]{SX}: let $\eps>0$, let $A,B$ be sets of $n\ge\max(3,2\eps^{-1/2})$ integers, and let $\Gamma_0\subset A\times B$ with $|\Gamma_0|\ge(1-\eps)n^2$. Let $\sigma$ be the number of different sums $a+b$ with $(a,b)\in\Gamma_0$. If $\sigma<\big(\frac{3+\sqrt5}2-11\eps^{1/2}\big)n$, then there are arithmetic progressions with the same difference and at most $\sigma-(1-5\eps^{1/2})n$ terms that contain all but at most $\eps^{1/2}n$ elements of $A$ and of $B$, respectively.
+
+\begin{lem}\label{near}
+There are absolute constants $0<\kappa<1$ and $C\ge1$ with the following property. Let $0\le l\le\kappa N$ and $1\le\beta\le\kappa N$. Let $Y,Z$ be sets of $N$ integers, let $W$ be a set of at most $N-l$ integers, and let $E$ be a set of pairs $(y,z)\in Y\times Z$ with $y+z\in W$ and $|E|\ge\mu(N,l)-\beta^2$. Then there are arithmetic progressions $P,Q$ of integers with $N$ terms and the same difference such that
+\[
+ |Y\sd P|+|Z\sd Q|\le C\beta .
+\]
+\end{lem}
+\begin{proof}
+We choose $\kappa$ small. Since $\beta\ge1$, $N$ is then large. Let $t$ attain the minimum $\mu(N,l)$ and put $n=N-t$, so that $|n-(N-l)/2|\le\frac12$. Let $Y=\{y_0<\dots<y_{N-1}\}$, and for $0\le r\le t$ let $Y_r=\{y_r,\dots,y_{r+n-1}\}$. Let $Z_r$ consist of the $n$ entries of $Z$ that start with number $t-r$. By Lemma~\ref{chain} at least $|E|-t(N-l)\ge n^2-\beta^2$ pairs of $Y_r\times Z_r$ are in $E$. Their sums take at most $N-l\le2n+1$ values. Apply the theorem of Shao and Xu with $\eps=4\beta^2/n^2$. Its conditions hold because $2\eps^{-1/2}=n/\beta\le n$ and $\frac{3+\sqrt5}2>2.6$. We obtain progressions $P_r$ and $Q_r$ with a common difference $g_r$ and at most $2n+1-(n-10\beta)\le n+11\beta$ terms, which contain all but at most $2\beta$ elements of $Y_r$ and $Z_r$. In particular $|P_r\setminus Y_r|\le13\beta$.
+
+We use $r\in\{0,\lfloor t/2\rfloor,t\}$. For two consecutive values $r,r'$ of these three, $Y_r$ and $Y_{r'}$ have at least $N/5$ common entries, and these are consecutive in $Y$. All but at most $4\beta$ of them lie in both $P_r$ and $P_{r'}$. Suppose that $g_r\ne g_{r'}$, say $g_r<g_{r'}$. The differences of common elements of $P_r$ and $P_{r'}$ are multiples of the least common multiple of $g_r$ and $g_{r'}$, which is at least $2g_r$. So between any two successive ones there is a term of $P_r$ that is not in $P_{r'}$. This term either is not in $Y_r$, or it is one of the common entries of $Y_r$ and $Y_{r'}$ and is missing from $P_{r'}$. Therefore $N/5-4\beta-1\le13\beta+2\beta$, which is false if $\kappa$ is small. So the three differences are equal to one number $g$.
+
+If $y_i\in Y_r\cap P_r$, then the number of terms of $P_r$ below $y_i$ is $i-r+O(\beta)$. So $y_i=\pi_r+g(i-r+O(\beta))$, where $\pi_r$ is the first term of $P_r$. Consecutive progressions have a common element among the $y_i$, so the numbers $\pi_r-gr$ differ by $gO(\beta)$, and by multiples of $g$. The three sublists cover $Y$. Hence all but $O(\beta)$ entries satisfy $y_i=\pi_0+g(i+O(\beta))$ with integral errors, and all but $O(\beta)$ elements of $Y$ lie in $P=\{\pi_0+gk:0\le k<N\}$. Since $|P|=|Y|$, this gives $|Y\sd P|=O(\beta)$. The argument for $Z$ is the same, with the same difference $g$.
+\end{proof}
+
+From now on let $N>H$, let $E$ be a system of $F(N)$ marked triples with distinct outputs, and pad the set of values of each colour to $N$ integers. Call these sets $X,Y,Z$. Put $D=D(N)$ and $\beta=(1+D)^{1/2}$.
+
+\step{The bound $D\gg d^2$}
+We show that $d\le C'\beta$ with an absolute constant $C'$. Since $D\ge1$, this gives $D\gg d^2$. We may assume that $\beta\le\kappa N$, because $d\le N$. Suppose that $d>C'\beta$ for a large $C'$. In particular $d$ is large. Lemma~\ref{near} with $l=0$, for the colours $x$ and $y$, gives progressions
+\[
+ P=\{x_*+gk:0\le k<N\},\qquad Q=\{y_*+gk:0\le k<N\}
+\]
+with $|X\sd P|+|Y\sd Q|\le C\beta$. An element $x_*+gk\in X$ has position $k+O(\beta)$ in the sorted list $X$, and the same holds for $Y$. Let $c_0=(N-1)/2$, and let $\mathcal S$ be the set of integer points $(i,j)$ with
+\[
+ |i-(c_0-H/2)|\le d/32,\qquad|j-(c_0+p/2)|\le d/32 .
+\]
+Then $|\mathcal S|\ge d^2/300$, and $(i,j)$ and $(i+H,j-p)$ lie in $[0,N-1]^2$ for all $(i,j)\in\mathcal S$, since $c_0-H/2=(d-1)/2$. For all but $O(\beta d)$ points of $\mathcal S$ the pairs
+\begin{equation}\label{twin}
+ (x_*+gi,\ y_*+gj),\qquad(x_*+g(i+H),\ y_*+g(j-p))
+\end{equation}
+both belong to $X\times Y$. Their positions in the sorted lists are within $d/32+O(\beta)\le d/16$ of the points
+\[
+ (\xi,\zeta)=(c_0-H/2,\,c_0+p/2)\quad\text{and}\quad(\xi,\zeta)=(c_0+H/2,\,c_0-p/2),
+\]
+respectively, in both coordinates.
+
+We claim that each of these two sets of positions lies in one of the squares of Lemma~\ref{chain} with $t=\lfloor N/2\rfloor$ and $n=N-t$. For the square with parameter $r$ this holds if
+\[
+ \max(0,\ \xi-n+1+\tfrac d{16},\ t-\zeta+\tfrac d{16})\le r\le\min(t,\ \xi-\tfrac d{16},\ t-\zeta+n-1-\tfrac d{16}).
+\]
+Since $|\xi-c_0|$, $|\zeta-c_0|$ and $|\xi+\zeta-2c_0|$ are at most $H/2=(N-d)/2$, each of the three upper bounds exceeds each of the three lower bounds by at least $\frac38d-1\ge1$. So there is such an integer $r$. As $tN+n^2=\mu(N,0)$, each square has at most $D$ unmarked cells. The two pairs in \eqref{twin} have the same output, so they are not both marked. Hence
+\[
+ d^2/300\le|\mathcal S|\le O(\beta d)+2D ,
+\]
+which contradicts $d>C'\beta$ if $C'$ is large enough.
+
+\step{The bound $D\ge pd-O(d^2)$}
+Let $K$ be a large absolute constant. If $p\le Kd$ there is nothing to prove. Let $p>Kd$. Then $d<p/K\le N/(2K)$, and from $D\le d(p+d)\le dN$ we get $\beta\le(2dN)^{1/2}\le K^{-1/2}N$. We now use the colours $y$ and $z$. Among all pairs of progressions $P,Q$ with $N$ terms and the same difference choose one for which $|Y\sd P|+|Z\sd Q|$ is minimal, and put
+\[
+ M=d+|Y\sd P|+|Z\sd Q| .
+\]
+By Lemma~\ref{near} with $l=0$ we have $M\le d+C\beta=O(K^{-1/2}N)$.
+
+Let $g$ be the common difference, and let $y_0$ and $z_0$ be the midpoints of $P$ and $Q$. We use the coordinates
+\[
+ \eta=\frac{y-y_0}g,\qquad\zeta=\frac{z-z_0}g,\qquad\rho=-\eta-\zeta=\frac{x+y_0+z_0}g .
+\]
+In these coordinates $P$ and $Q$ both become the grid $\mathcal G=\{-c_0,-c_0+1,\dots,c_0\}$. The output is $g(p\rho+H\eta)$ plus a constant. The marked triples with a given value of $x$ form a \emph{row}, labelled by $\rho$. For $\rho\in\Z$, $|\rho|<N$, let $I_\rho$ be the set of all $\eta\in\mathcal G$ with $-\rho-\eta\in\mathcal G$. Then $|I_\rho|=N-|\rho|$, and
+\[
+ I_\rho=\mathcal G\cap[-c_0,\,c_0-\rho]\ \ (\rho\ge0),\qquad
+ I_\rho=\mathcal G\cap[-c_0+|\rho|,\,c_0]\ \ (\rho<0).
+\]
+Each element of $Y\setminus P$ and of $Z\setminus Q$ occurs at most once in a given row. So all but at most $M$ triples of a row have $\eta,\zeta\in\mathcal G$, which implies $\rho\in\Z$ and $\eta\in I_\rho$. Conversely, for $\rho\in\Z$ with $|\rho|<N$, all but at most $M$ elements of $I_\rho$ belong to pairs $(y,z)\in Y\times Z$.
+
+There are $N$ values in $X$, and we count each as a row, possibly empty. Call a row \emph{outer} if $\rho\notin\Z$ or $|\rho|\ge H$. An outer row has at most $M+(N-H)\le2M$ triples. The other rows have $|\rho|<H$, and we group them by the residue of $\rho$ modulo $H$. Each of the at most $H$ classes consists of one row, or of two rows $\rho$ and $\rho-H$ with $0<\rho<H$. So the number of outer rows plus the number of classes with two rows is at least $N-H=d$. Choose exactly $d$ such objects and change $E$ as follows.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item\emph{An outer row.} Delete it. We lose at most $2M$ triples.
+\item\emph{Two rows $\rho$ and $\rho-H$.} If $\eta$ occurs in the row $\rho$, then $\eta+p$ does not occur in the row $\rho-H$, since $p\rho+H\eta=p(\rho-H)+H(\eta+p)$. So the set of all $\eta$ in the first row and the set of all $\eta-p$ from the second row are disjoint. Apart from at most $2M$ elements they lie in the intervals
+\[
+ [-c_0,\,c_0-\rho]\qquad\text{and}\qquad[-c_0+H-\rho-p,\,c_0-p].
+\]
+If $p\le\rho\le H-p$, then both intervals lie in $[-c_0,c_0-p]$, and the two rows together have at most $N-p+2M$ triples. Delete both rows. Otherwise one of the two intervals contains the other: the first one is larger if $\rho<p$, and the second one if $\rho>H-p$. If the larger one has $k$ elements of $\mathcal G+\Z$, then the two rows together have at most $k+2M$ triples. Delete the row that belongs to the smaller interval, and replace the other row by all pairs $(y,z)\in Y\times Z$ with this value of $x$. It now has at least $k-M$ triples, so we lose at most $3M$.
+\end{itemize}
+In each case, if we delete $j\in\{1,2\}$ rows for one object, then we lose at most $jN/2-p+3M$ triples, because $p\le N/2$. Let $l$ be the number of all deleted rows, so $d\le l\le2d$. We obtain a set $E'$ of pairs $(y,z)\in Y\times Z$ for which $-y-z$ takes at most $N-l$ values, with
+\[
+ |E'|\ge|E|-\tfrac12lN+pd-3dM .
+\]
+The outputs need not be distinct on $E'$, but Lemma~\ref{chain} still gives $|E'|\le\mu(N,l)$. As $|E|\ge\frac34N^2-D$, we conclude from \eqref{mu} that
+\begin{equation}\label{firstorder}
+ 0\le\mu(N,l)-|E'|\le D-pd+3dM+\tfrac14 .
+\end{equation}
+Since $D\le pd+d^2$ and $1\le d\le M$, the right-hand side is at most $5dM$. Now apply Lemma~\ref{near} to $Y$, $Z$ and $E'$ with this $l$ and with $\beta'=(1+5dM)^{1/2}$. This is possible for large $K$, since $l\le2d\le N/K$ and $\beta'=O(K^{-3/4}N)+1$. By the minimal choice of $P$ and $Q$
+\[
+ M\le d+C(1+5dM)^{1/2}\le d+C(6dM)^{1/2},
+\]
+and therefore $M=O(d)$. Then \eqref{firstorder} gives $D\ge pd-O(d^2)$, as claimed.
+
+\begin{proof}[Proof of Theorem~\ref{edge}]
+We have shown that $D(N)=0$ for $N\le H$, and that for $N>H$
+\[
+ 1\le D(N)\le pd+d^2,\qquad D(N)\ge pd-O(d^2),\qquad D(N)\gg d^2 .
+\]
+The last two bounds give $pd\ll D(N)$, and so $d(p+d)\ll D(N)$.
+\end{proof}
+
+\step{Exact small values}
+For given small $N$ the number $F_{a,b}(N)$ can be computed exactly. Sort the lists of values $x_0<\dots<x_{N-1}$, $y_0<\dots<y_{N-1}$, $s_1<\dots<s_N$ of $x$, $y$ and $x+y$, and write $k$ into the cell $(i,j)$ if the pair $(x_i,y_j)$ is marked and $x_i+y_j=s_k$. A partial filling of the $N\times N$ array is a system of linear equations. There are rational solutions for which the marked outputs are distinct if and only if no two of the outputs agree as linear forms on the space of solutions. So $F_{a,b}(N)$ is the largest number of entries in a partial filling with this property. In the search we may assume that the entries increase along rows and columns. A program ran through all cases for $N\le5$, and for $N=6$ and $H\ge5$, with the result in Table~\ref{small}. In the table $D(N)=d(p+d)$ when $N=H+1$, except for $H=2$. The program works modulo the prime $2^{31}-1$. It is not used in any proof.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$H$&$p$&$N=2$&$N=3$&$N=4$&$N=5$&$N=6$\\
+\midrule
+$2$&$1$&$3$&$6$ $(1)$&$10$ $(2)$&$14$ $(5)$&\\
+$3$&$1$&$3$&$7$&$10$ $(2)$&$15$ $(4)$&\\
+$4$&$1$&$3$&$7$&$12$&$17$ $(2)$&\\
+$5$&$1$&$3$&$7$&$12$&$19$&$25$ $(2)$\\
+$5$&$2$&$3$&$7$&$12$&$19$&$24$ $(3)$\\
+$\ge6$&any&$3$&$7$&$12$&$19$&$27$\\
+\bottomrule
+\end{tabular}
+\caption{Values of $F_{a,b}(N)$, which depends only on $H$ and $p$. The numbers in parentheses are the losses $D(N)$ when they are not zero.}
+\label{small}
+\end{table}
+
+\section{Balls of high dimension}\label{hash}
+
+In this section we prove Theorem~\ref{finite}. Rename the colours in decreasing order of their coefficients $b,a,0$ as $x,-z,y$, so that now $z=x+y$, and subtract the smallest coefficient. If necessary change the sign of the output first. Then the output is
+\[
+ Hx-qz,\qquad z=x+y,\qquad H/2\le q<H,\qquad\gcd(H,q)=1 .
+\]
+Put $t=q/H\in[\frac12,1)$. As $2A=a^2+b^2+(a-b)^2=H^2+q^2+(H-q)^2$, we have $A=H^2-Hq+q^2$. Set
+\[
+ \delta=\sqrt{1-t+t^2}=\frac{\sqrt A}H,\qquad s_0=\frac{1/2-t}\delta,\qquad r_0=\frac{\sqrt3}{2\delta}=\frac H\Gamma .
+\]
+Then $r_0^2+s_0^2=1$, $\frac{\sqrt3}2\le\delta<1$ and $\frac{\sqrt3}2<r_0\le1$. In particular $2\le H\le\Gamma<2H/\sqrt3$.
+
+Why should $N=\Gamma^m\sqrt m$ be the limit for dimension $m$? Take a lattice ball with $N$ points in $\R^m$, whose pairs give about $\lambda_mN^2$ triples. The vectors $x-tz$ for these triples have essentially length at most $\delta$ times the radius, so there are at most about $(\delta H)^mN$ outputs. By Lemma~\ref{lambda} and $\delta H\sqrt{4/3}=\Gamma$, the two numbers are of the same order when $N$ is about $\Gamma^m\sqrt m$. The next two lemmas make this precise for the number of triples with one output.
+
+Implied constants in this section are absolute, unless a subscript $U$ indicates dependence on $U$. Choose a pair uniformly from
+\[
+ \mathcal T=\{(x,y)\in B_m^2:x+y\in B_m\},
+\]
+a set of measure $\lambda_mv_m^2$. For $U>0$ call the pair \emph{typical} if $x$, $y$ and $z=x+y$ all have length at least $1-U/m$, and let $\tau_m(U)$ be the probability of this.
+
+\begin{lem}\label{boundary}
+For $m\ge4$ and $U>0$ we have $1-\tau_m(U)=O(e^{-U/3})$.
+\end{lem}
+\begin{proof}
+The length $r$ of $x$ has the density
+\[
+ \frac{2mv_{m-1}}{\lambda_mv_m}\,r^{m-1}\int_{r/2}^1(1-u^2)^{(m-1)/2}\,du\qquad(0<r\le1).
+\]
+Inserting the factor $2u/r\ge1$ into the integral bounds it by $\frac2{(m+1)r}(1-r^2/4)^{(m+1)/2}$. We have $v_{m-1}/v_m=O(\sqrt m)$ and $1/\lambda_m=O(\sqrt m\,(4/3)^{m/2})$ by Lemma~\ref{lambda}. So the density is
+\[
+ O\Big(m\,r^{m-2}\Big(\frac{4-r^2}3\Big)^{(m+1)/2}\Big)
+ =O\Big(m\Big(r\sqrt{(4-r^2)/3}\Big)^{m-2}\Big)
+ =O\big(m\,e^{-2(m-2)(1-r)/3}\big),
+\]
+since the logarithmic derivative $\frac1r-\frac r{4-r^2}$ of $r\sqrt{(4-r^2)/3}$ is at least $\frac23$ on $(0,1]$. Integrate over $r\le1-U/m$ and use $(m-2)/m\ge\frac12$. The same bound holds for $y$ and $z$, by the symmetry of $\mathcal T$ in $x$, $y$ and $-z$.
+\end{proof}
+
+For $u\in\R^m$ let
+\[
+ \mathcal C(u)=\{z\in B_m:\ u+tz\in B_m,\ (1-t)z-u\in B_m\}.
+\]
+If $x-tz=u$ then $x=u+tz$ and $y=z-x=(1-t)z-u$. So $\mathcal C(u)$ is the set of all $z$ that occur in $\mathcal T$ together with the output $Hx-qz=Hu$.
+
+\begin{lem}\label{fibre}
+For every $U>0$ there is $m_1(U)$ such that for all $m\ge m_1(U)$, all $t\in[\frac12,1)$ and all typical pairs
+\[
+ |\mathcal C(x-tz)|=O_U\big(v_mr_0^m/\sqrt m\big).
+\]
+\end{lem}
+\begin{proof}
+Let $u=x-tz$. Expanding the squares, and using that the pair is typical, we get
+\[
+ \|u\|^2=(1-t)\|x\|^2+t\|y\|^2-t(1-t)\|z\|^2=\delta^2+O(U/m).
+\]
+In particular $u\ne0$ if $m$ is large in terms of $U$. Write a point of $\mathcal C(u)$ as $su/\|u\|+v$ with $v\perp u$. The three conditions say that $\|v\|^2\le f_i(s)$ for $i=1,2,3$, where
+\[
+ f_1(s)=1-s^2,\qquad
+ f_2(s)=\frac{1-(\|u\|+ts)^2}{t^2},\qquad
+ f_3(s)=\frac{1-(\|u\|-(1-t)s)^2}{(1-t)^2}.
+\]
+Suppose first that $\|u\|=\delta$. Then $\delta+ts_0=(1-t/2)/\delta$ and $\delta-(1-t)s_0=(1+t)/(2\delta)$, and a short calculation gives $f_1(s_0)=f_2(s_0)=f_3(s_0)=r_0^2$. Moreover
+\[
+ f_1'(s_0)=\frac{2t-1}\delta,\qquad f_2'(s_0)=-\frac{2-t}{t\delta}\le-1,\qquad f_3'(s_0)=\frac{1+t}{(1-t)\delta}\ge1 .
+\]
+The functions $f_i$ are concave. So $f_2(s)\le r_0^2-(s-s_0)$ for $s\ge s_0$. For $s\le s_0$ we use $f_3$ if $t\le\frac34$ and $f_1$ if $t\ge\frac34$, where $f_1'(s_0)\ge\frac12$. In all cases
+\[
+ \min_if_i(s)\le r_0^2-\tfrac12|s-s_0| .
+\]
+In general $\|u\|=\delta+O(U/m)$. The denominators that we used are at least $\frac14$ and $\frac1{16}$, and $|s|\le1$, so the bounds change by $O(U/m)$. Since $r_0\ge\frac{\sqrt3}2$, the points of $\mathcal C(u)$ with a given $s$ have $(m-1)$-dimensional volume at most
+\begin{align*}
+ v_{m-1}\Big(r_0^2+O(U/m)-\tfrac12|s-s_0|\Big)_+^{(m-1)/2}
+ &\le v_{m-1}r_0^{m-1}\Big(1+O(U/m)-\tfrac12|s-s_0|\Big)_+^{(m-1)/2}\\
+ &=O_U\big(v_{m-1}r_0^{m-1}e^{-(m-1)|s-s_0|/4}\big).
+\end{align*}
+Integrating over $s$ gives $|\mathcal C(u)|=O_U(v_{m-1}r_0^{m-1}/m)$, and $v_{m-1}=O(\sqrt m\,v_m)$.
+\end{proof}
+
+\begin{prop}\label{expect}
+For every $U>0$ there is a constant $C_U$ such that for all $a,b$, all $m\ge\max(4,m_1(U))$ and all $N\ge1$
+\[
+ F_{a,b}(N)\ge\frac{\tau_m(U)\,\lambda_mN^2}{1+C_UN/(\Gamma^m\sqrt m)}-3N\sqrt{N+1}.
+\]
+\end{prop}
+\begin{proof}
+Fix $U,m,a,b,N$. Let $P$ be a large prime, put $R=(PN/v_m)^{1/m}$ and $\mathcal B=\Z^m\cap RB_m$, and write $o(1)$ for quantities that tend to $0$ as $P\to\infty$. Then $|\mathcal B|=(1+o(1))PN$, and since $m\ge2$ we have $2R<P$ for large $P$.
+
+\emph{The hash.} Choose a uniformly random linear form $\varphi$ on $\mathbb F_P^m$ and independent uniform $i,j\in\mathbb F_P$, also independent of $\varphi$. We evaluate $\varphi$ at integer vectors after reduction modulo $P$. Consider the triples $(X,Y,Z)$ in $\mathcal B$ with $Z=X+Y$. Such a triple \emph{survives} if $\varphi(X)=i$ and $\varphi(Y)=j$. Then $\varphi(Z)=i+j$. For every fixed $\varphi$ this has probability $P^{-2}$, so $\varphi$ is still uniform if we condition on the survival of a given triple.
+
+\emph{Collisions.} Let $(X,Y,Z)$ be a triple such that $(X/R,Y/R)$ is typical. Another triple in $\mathcal B$ with the same output $HX-qZ$ has the form
+\[
+ Z'=Z+Hw,\qquad X'=X+qw,\qquad Y'=Y+(H-q)w,\qquad w\in\Z^m\setminus\{0\}.
+\]
+If $P>H$ and $(X,Y,Z)$ survives, then the other triple survives if and only if $\varphi(w)=0$. Since $H\|w\|\le2R<P$, the vector $w$ is not zero modulo $P$, and the conditional probability is $1/P$. The points $Z'/R$ lie in $\mathcal C(u)$ with $u=(X-tZ)/R$. The cubes with side $H/R$ around them have disjoint interiors, and they lie in the set that we get from the definition of $\mathcal C(u)$ if we increase the radii of the three balls by $\sqrt mH/R$. This increases the volume by $o(1)$, uniformly in $u$. So there are at most $(R/H)^m(|\mathcal C(u)|+o(1))$ such triples. By Lemma~\ref{fibre} and $r_0=H/\Gamma$, the conditional expectation of the number of other surviving triples with the same output is at most
+\[
+ \frac1P\Big(\frac RH\Big)^m\big(|\mathcal C(u)|+o(1)\big)=\frac N{v_mH^m}\big(|\mathcal C(u)|+o(1)\big)\le\frac{C_UN}{\Gamma^m\sqrt m}+o(1).
+\]
+
+\emph{Counting outputs.} The number of outputs of surviving triples is the sum over all surviving triples of the reciprocal of the number of survivors with the same output. We keep only the typical ones. There are $(\tau_m(U)\lambda_m+o(1))P^2N^2$ typical triples in $\mathcal B$. By Jensen's inequality for the function $1/(1+k)$ the expected number of outputs is at least
+\[
+ \frac{\tau_m(U)\lambda_mN^2}{1+C_UN/(\Gamma^m\sqrt m)}-o(1).
+\]
+
+\emph{At most $N$ values.} Let $K_1,K_2,K_3$ be the numbers of points of $\mathcal B$ with hash value $i$, $j$ and $i+j$, respectively. Each of these three hash values is uniform and independent of $\varphi$. Different points of $\mathcal B$ are different modulo $P$, so for each of the three values the events that single points have this hash value are pairwise independent, with probability $1/P$. Hence $K_1,K_2,K_3$ have mean and variance at most $N+o(1)$. If $K_1>N$ we delete $K_1-N$ of the values of $X$, and similarly for $Y$ and $Z$. Every value of $X$ occurs in at most $K_2$ surviving triples, and so on in cyclic order. By the Cauchy--Schwarz inequality the expected number of deleted triples is at most
+\[
+ \sum_{k}\E\big[(K_k-N)_+K_{k+1}\big]\le3\sqrt{N}\sqrt{N^2+N}+o(1)=3N\sqrt{N+1}+o(1).
+\]
+Some choice of $\varphi,i,j$ is at least as good as the expectation. Let $P\to\infty$. Since $F_{a,b}(N)$ does not depend on $P$, the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+If $N\ge2^{m-1}$, then $\lambda_m\sqrt N\gg(3/4)^{m/2}2^{m/2}/\sqrt m\to\infty$. So the last term in Proposition~\ref{expect} is $o(\lambda_mN^2)$ as $m\to\infty$, uniformly in $N$ and $a,b$. By Lemma~\ref{boundary} we can fix $U$ with $\tau_m(U)\ge\frac12$ for all $m\ge4$. This gives (i). If $N/(\Gamma^m\sqrt m)\to0$, then for each fixed $U$ the lower limit of $F_{a,b}(N)/(\lambda_mN^2)$ is at least $1-O(e^{-U/3})$. This gives (ii).
+
+For (iii) let $m\ge1$ be the least integer with $N\le\Gamma^m\sqrt m$. Then $m\le1+\log N/\log\Gamma$. Let $m_0\ge2$ be an absolute constant such that (i) holds for $m\ge m_0$. If $m\ge m_0$, then $N>\Gamma^{m-1}\sqrt{m-1}\ge2^{m-1}$, so (i) applies. By Lemma~\ref{lambda} and $\Gamma^\theta=e^c$
+\[
+ \lambda_m\gg\frac{e^{-cm}}{\sqrt m}=\frac{\Gamma^{-\theta m}}{\sqrt m}
+ \gg\frac1{\sqrt m}\Big(\frac{\sqrt{m-1}}N\Big)^\theta\gg N^{-\theta}m^{-(1-\theta)/2},
+\]
+and (iii) follows, since $0<\theta<1$. If $m<m_0$, then $N\le\Gamma^{m_0}\sqrt{m_0}$, and Proposition~\ref{expect} in dimension $\max(4,m_1(U),m_0)$ with the same $U$ gives $F_{a,b}(N)\ge c_2N^2-3N\sqrt{N+1}$ with an absolute constant $c_2>0$. This is $\gg N^2$ if $N$ is larger than some absolute constant. For smaller $N$ we use $F_{a,b}(N)\ge N$, which we see by fixing $y$.
+\end{proof}
+
+\section*{Contributions and use of AI}
+
+The mathematics in this paper was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra, working in Codex, found the theorems and wrote the first proofs. Claude Opus 5.6 checked these proofs again step by step, selected the results, rewrote the proofs and the text, arranged the proof of Theorem~\ref{edge} around Lemma~\ref{near}, added the rate in Theorem~\ref{restricted}, and wrote the program for Table~\ref{small} and a numerical check of the constants. No person has checked the proofs, and the paper has not been peer reviewed. The upper bounds in Theorems~\ref{profile} and \ref{restricted} depend on \cite[Theorem~2.1]{Shao}, and the lower bounds for $D(N)$ in Theorem~\ref{edge}, apart from $D(N)\ge1$, depend on \cite[Theorem~1.1]{SX}. The programs are at \url{https://github.com/macklpgr/finite-scale-projections}.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{12}
+\setlength{\itemsep}{3pt}
+\bibitem{DC} J. Dall and M. Christensen, \emph{Random geometric graphs}, Phys. Rev. E \textbf{66} (2002), 016121. \arxiv{cond-mat/0203026}.
+\bibitem{DSS} P. Diaconis, X. Shao and K. Soundararajan, \emph{Carries, group theory, and additive combinatorics}, Amer. Math. Monthly \textbf{121} (2014), 674--688. \arxiv{1309.0434}.
+\bibitem{G} M. Grenfell, \emph{The leading constant for three rational projections}, preprint, 2026, \url{https://github.com/macklpgr/three-rational-projections}.
+\bibitem{KT} N.~H. Katz and T. Tao, \emph{Bounds on arithmetic projections, and applications to the Kakeya conjecture}, Math. Res. Lett. \textbf{6} (1999), 625--630.
+\bibitem{Li} E. Li, \emph{A proof of Tao's conjecture on sum--difference exponents and rational complexity}, \arxiv{2612.38451v1}, 2026.
+\bibitem{Shao} X. Shao, \emph{Large values of the additive energy in $\R^d$ and $\Z^d$}, Math. Proc. Cambridge Philos. Soc. \textbf{156} (2014), 327--341. \arxiv{1308.2247}.
+\bibitem{SX} X. Shao and M.~W. Xu, \emph{A robust version of Freiman's $3k-4$ theorem and applications}, \arxiv{1711.11060v3}, 2020.
+\bibitem{Shin} T. Shin, \emph{A Gaussian lower bound construction for the sum-difference constant}, \arxiv{2612.36044v1}, 2026.
+\bibitem{Tao} T. Tao, \emph{Sum-difference exponents for boundedly many slopes, and rational complexity}, \arxiv{2511.15135v1}, 2025.
+\bibitem{Zong} Y. Zong, \emph{Sum-difference entropy and the classical value of repeated GHZ}, \arxiv{2612.32114v1}, 2026.
+\end{thebibliography}\endgroup
+\end{document}
